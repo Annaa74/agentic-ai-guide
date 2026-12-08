@@ -18,7 +18,7 @@ async function localAsset(ref){
   const file=path.join(root,decodeURIComponent(url.pathname.slice('/agentic-ai-guide/'.length)));
   assert.ok((await fs.stat(file)).isFile(),`Missing asset: ${ref}`);references++;
 }
-for(const node of document.querySelectorAll('script[src],link[rel="stylesheet"],img[src]'))await localAsset(node.getAttribute('src')||node.getAttribute('href'));
+for(const node of document.querySelectorAll('script[src],link[rel="stylesheet"],link[rel="icon"],img[src]'))await localAsset(node.getAttribute('src')||node.getAttribute('href'));
 for(const file of files.filter(file=>/\.(css|js)$/.test(file))){
   const text=await fs.readFile(path.join(root,file),'utf8');
   for(const match of text.matchAll(/assets\/[a-zA-Z0-9_.-]+/g))await localAsset(match[0]);

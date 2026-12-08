@@ -9,12 +9,12 @@ const dom=new JSDOM(await fs.readFile(path.join(source,'index.html'),'utf8'));
 const document=dom.window.document;
 document.body.dataset.release='true';
 document.querySelectorAll('[data-development-only]').forEach(node=>node.remove());
-const files=new Set(['materials.json','assets/LICENSE',
+const files=new Set(['materials.json','favicon.svg','assets/LICENSE',
   'assets/manrope-latin-wght-normal.woff2','assets/curiosity-creature.png',
   'assets/idea-loops.webp','assets/idea-book.webp','assets/idea-path.webp']);
 for(const node of document.querySelectorAll('script[src],link[rel="stylesheet"]')){
   const file=node.getAttribute('src')||node.getAttribute('href');
-  if(!/^[a-z-]+\.(?:js|css)$/.test(file))throw Error(`Unexpected build input: ${file}`);
+  if(!/^[a-z-]+\.(?:js|css|svg)$/.test(file))throw Error(`Unexpected build input: ${file}`);
   files.add(file);
 }
 await fs.rm(target,{recursive:true,force:true});
