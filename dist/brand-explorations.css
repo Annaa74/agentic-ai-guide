@@ -1,0 +1,14 @@
+@font-face{font-family:Fredoka;src:url('assets/fredoka-variable.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+/* A soft label: the entire name forms one object, with no detached icon. */
+.brand-wordmark{--wordmark-size:25px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:0;flex-shrink:0;width:max-content;max-width:100%;min-height:48px;padding:10px 18px 12px;color:#fff9ed;background:#35204f;border:1px solid #35204f;border-radius:19px 24px 19px 11px;box-shadow:3px 4px 0 #c9b0ef;text-decoration:none;line-height:1;font-family:Fredoka,Manrope,system-ui,sans-serif;isolation:isolate;transition:box-shadow .2s ease,transform .2s ease}
+.brand-wordmark::before{content:'';position:absolute;inset:4px;border:1px solid #a58cbc66;border-radius:14px 19px 14px 7px;pointer-events:none}
+.brand-wordmark .wordmark-title{display:block;font-family:Fredoka,Manrope,system-ui,sans-serif;font-size:var(--wordmark-size);font-weight:600;letter-spacing:-.035em;line-height:1.08;white-space:nowrap}
+.brand-wordmark:hover,.curiosity-footer .brand-wordmark:hover{text-decoration:none;box-shadow:3px 6px 0 #c9b0ef;transform:translateY(-2px)}
+.brand-wordmark:focus-visible{outline:3px solid #6940cc;outline-offset:7px}
+.curiosity-footer .footer-wordmark{--wordmark-size:clamp(23px,2.4vw,34px);margin:0 0 20px;box-shadow:3px 4px 0 #daff70;padding:14px 20px 16px;border-radius:22px 28px 22px 13px}
+.curiosity-footer .footer-wordmark::before{border-radius:17px 23px 17px 8px}
+@media(max-width:1100px){.masthead .brand-wordmark{--wordmark-size:22px;padding:10px 14px 12px}}
+@media(max-width:700px){.curiosity-footer .footer-wordmark{--wordmark-size:27px;margin:0}.curiosity-footer .footer-signoff{align-items:flex-start;flex-direction:column;gap:22px}}
+@media(max-width:540px){.masthead .brand-wordmark{--wordmark-size:18px;padding:10px 10px 12px;min-height:46px;border-radius:15px 19px 15px 9px}.masthead .brand-wordmark::before{border-radius:10px 14px 10px 5px}}
+@media(max-width:360px){.masthead .brand-wordmark{--wordmark-size:16px;padding-left:9px;padding-right:9px}.curiosity-footer .footer-wordmark{--wordmark-size:25px}}
+@media(prefers-reduced-motion:reduce){.brand-wordmark{transition:none}.brand-wordmark:hover,.curiosity-footer .brand-wordmark:hover{transform:none}}

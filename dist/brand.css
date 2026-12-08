@@ -1,0 +1,15 @@
+/* One continuous typographic signature, with a cut-paper highlighter flourish. */
+.brand-wordmark{--wordmark-size:26px;position:relative;display:inline-flex;align-items:center;gap:0;flex-shrink:0;width:max-content;max-width:100%;min-height:48px;padding:6px 0 9px;color:#35204f;text-decoration:none;font-family:Manrope,system-ui,sans-serif;line-height:1.2;isolation:isolate}
+.brand-wordmark .wordmark-title{position:relative;display:block;font-size:var(--wordmark-size);font-weight:800;letter-spacing:-.06em;line-height:1.25;white-space:nowrap}
+.brand-wordmark .wordmark-title::before{content:'';position:absolute;left:1%;right:-2%;bottom:-4px;height:11px;background:#daff70;clip-path:polygon(1% 28%,99% 0,96% 77%,0 100%);z-index:-1;transform:rotate(-1deg);transform-origin:left center;transition:transform .24s ease}
+.brand-wordmark .wordmark-title::after{content:'';position:absolute;right:-2%;bottom:-5px;width:24%;height:5px;background:#ffad8c;clip-path:polygon(4% 0,100% 22%,94% 100%,0 80%);z-index:-1}
+.brand-wordmark:hover,.curiosity-footer .brand-wordmark:hover{text-decoration:none}
+.brand-wordmark:hover .wordmark-title::before,.brand-wordmark:focus-visible .wordmark-title::before{transform:rotate(0deg) scaleY(1.35)}
+.brand-wordmark:focus-visible{outline:3px solid #6940cc;outline-offset:7px;border-radius:4px}
+.curiosity-footer .footer-wordmark{--wordmark-size:clamp(25px,2.5vw,36px);margin:0 0 18px}
+.curiosity-footer .footer-wordmark .wordmark-title::before{height:14px;bottom:-4px}
+@media(max-width:1000px){.masthead .brand-wordmark{--wordmark-size:23px}}
+@media(max-width:700px){.curiosity-footer .footer-wordmark{--wordmark-size:28px;margin:0}}
+@media(max-width:540px){.masthead .brand-wordmark{--wordmark-size:20px}.curiosity-footer .footer-signoff{align-items:flex-start;flex-direction:column;gap:20px}.curiosity-footer .footer-wordmark{--wordmark-size:28px}}
+@media(max-width:360px){.masthead .brand-wordmark{--wordmark-size:18px}.curiosity-footer .footer-wordmark{--wordmark-size:25px}}
+@media(prefers-reduced-motion:reduce){.brand-wordmark .wordmark-title::before{transition:none}.brand-wordmark:hover .wordmark-title::before,.brand-wordmark:focus-visible .wordmark-title::before{transform:rotate(-1deg)}}

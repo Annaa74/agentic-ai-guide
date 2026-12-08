@@ -1,0 +1,23 @@
+{
+  "name": "agentic-ai-guide-next",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An interactive, self-paced Agentic AI learning guide",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node test.mjs",
+    "build": "node scripts/build.mjs",
+    "test:release": "SITE_DIR=.site node test.mjs && node scripts/check-release.mjs",
+    "check": "npm test && npm run build && npm run test:release",
+    "preview": "SITE_DIR=.site PORT=8881 node server.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.0"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}
