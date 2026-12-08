@@ -131,7 +131,7 @@ check(jd.querySelector('progress').value===0&&jd.querySelector('#roadmap-node-1'
 
 // Footer motion lifecycle: decorative effects cannot hide navigation or block reading.
 check(d.querySelector('.curiosity-footer .footer-creature').getAttribute('loading')==='lazy','footer artwork is lazy loaded');
-check(d.querySelectorAll('#storage-status').length===1,'footer retains a single live storage status');
+check(d.querySelectorAll('#storage-status').length===0,'footer omits the routine saved-status timestamp');
 for(const destination of ['roadmap','library','glossary','progress','materials','research','method','newsletter',...(isRelease?[]:['designlab'])])check(d.querySelector(`.footer-links a[href="#${destination}"]`),'footer retains '+destination);
 check(!d.querySelector('.curiosity-footer').classList.contains('footer-motion-ready'),'unsupported motion APIs leave footer visible');
 const footerDom=new JSDOM(html,{url:'https://study.test/#lesson/2',runScripts:'dangerously'}),fw=footerDom.window,fd=fw.document;
